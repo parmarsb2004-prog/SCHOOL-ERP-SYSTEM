@@ -1,0 +1,9 @@
+# Protect helper files and exported SQL files
+<FilesMatch "^(db\.php|csrf\.php|security\.php|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(db\.php|csrf\.php|security\.php|.*\.sql)$ - [F,L]
+</IfModule>
